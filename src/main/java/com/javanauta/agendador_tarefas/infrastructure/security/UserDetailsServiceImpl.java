@@ -1,7 +1,7 @@
 package com.javanauta.agendador_tarefas.infrastructure.security;
 
 
-import com.javanauta.agendador_tarefas.businnes.dto.UsuarioDTO;
+import com.javanauta.agendador_tarefas.businnes.dto.UsuarioDTORecord;
 import com.javanauta.agendador_tarefas.infrastructure.security.client.UsuarioClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
@@ -18,10 +18,11 @@ public class UserDetailsServiceImpl {
 
     public UserDetails carregaDadosUsuario(String email, String token){
 
-        UsuarioDTO usuarioDTO = client.buscaUsuarioPorEmail(email, token);
+
+        UsuarioDTORecord usuarioDTORecord = client.buscaUsuarioPorEmail(email, token);
         return User
-                .withUsername(usuarioDTO.getEmail()) // Define o nome de usuário como o e-mail
-                .password(usuarioDTO.getSenha()) // Define a senha do usuário
+                .withUsername(usuarioDTORecord.email()) // Define o nome de usuário como o e-mail
+                .password(usuarioDTORecord.senha()) // Define a senha do usuário
                 .build(); // Constrói o objeto UserDetails
     }
 }
