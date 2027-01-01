@@ -1,6 +1,6 @@
 package com.javanauta.agendador_tarefas.businnes.mapper;
 
-import com.javanauta.agendador_tarefas.businnes.dto.TarefasDTO;
+import com.javanauta.agendador_tarefas.businnes.dto.TarefasDTORecord;
 import com.javanauta.agendador_tarefas.infrastructure.entity.TarefasEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -15,14 +15,14 @@ public interface TarefasConverter {
     @Mapping(source = "dataEvento", target = "dataEvento")
 
 
-    TarefasEntity paraTarefaEntity(TarefasDTO dto);
+    TarefasEntity paraTarefaEntity(TarefasDTORecord dto);
 
 
-    TarefasDTO paraTarefaDTO(TarefasEntity entity);
+    TarefasDTORecord paraTarefaDTO(TarefasEntity entity);
 
-    List<TarefasDTO> paraListaTarefasDTO(List<TarefasEntity> entity);
+    List<TarefasDTORecord> paraListaTarefasDTO(List<TarefasEntity> entity);
 
-    List<TarefasEntity> paraListaTarefasEntity(List<TarefasDTO> dto);
+    List<TarefasEntity> paraListaTarefasEntity(List<TarefasDTORecord> dto);
 
 }
 
