@@ -1,7 +1,7 @@
 package com.javanauta.agendador_tarefas.businnes;
 
 
-import com.javanauta.agendador_tarefas.businnes.dto.TarefasDTO;
+import com.javanauta.agendador_tarefas.businnes.dto.TarefasDTORecord;
 import com.javanauta.agendador_tarefas.businnes.mapper.TarefasConverter;
 import com.javanauta.agendador_tarefas.businnes.mapper.TarefasUpdateConverter;
 import com.javanauta.agendador_tarefas.infrastructure.entity.TarefasEntity;
@@ -25,24 +25,24 @@ public class TarefasService {
     private final TarefasUpdateConverter tarefasUpdateConverter;
 
 
-    public TarefasDTO gravarTarefas(TarefasDTO dto, String token) {
+    public TarefasDTORecord gravarTarefas(TarefasDTORecord dto, String token) {
         String email = jwtUtil.extrairEmailToken(token.substring(7));
-        dto.setDataCriacao(LocalDateTime.now());
-        dto.setDataAlteracao(LocalDateTime.now());
-        dto.setStatusNotificacaoEnum(StatusNotificacaoEnum.PENDENTE);
-        dto.setEmailUsuario(email);
-        TarefasEntity entity = tarefasConverter.paraTarefaEntity(dto);
+        TarefasDTORecord dtoFinal = new TarefasDTORecord(null, dto.nomeTarefa(),
+                dto.descricao(), LocalDateTime.now(), dto.dataEvento(), email, null,
+                StatusNotificacaoEnum.PENDENTE);
+
+        TarefasEntity entity = tarefasConverter.paraTarefaEntity(dtoFinal);
 
         return tarefasConverter.paraTarefaDTO(tarefasRepository.save(entity));
 
     }
 
-    public List<TarefasDTO> buscarTarefasAgendadaPorPeriodo(LocalDateTime dataInicial, LocalDateTime dataFinal) {
+    public List<TarefasDTORecord> buscarTarefasAgendadaPorPeriodo(LocalDateTime dataInicial, LocalDateTime dataFinal) {
         return tarefasConverter.paraListaTarefasDTO(
                 tarefasRepository.findByDataEventoBetween(dataInicial, dataFinal));
     }
 
-    public List<TarefasDTO> buscarTarefasPorEmail(String token) {
+    public List<TarefasDTORecord> buscarTarefasPorEmail(String token) {
         String email = jwtUtil.extrairEmailToken(token.substring(7));
         return tarefasConverter.paraListaTarefasDTO(tarefasRepository.findByEmailUsuario(email));
     }
@@ -55,7 +55,7 @@ public class TarefasService {
         }
     }
 
-    public TarefasDTO alteraStatus(StatusNotificacaoEnum status, String id) {
+    public TarefasDTORecord alteraStatus(StatusNotificacaoEnum status, String id) {
         try {
 
             TarefasEntity entity = tarefasRepository.findById(id).orElseThrow(()
@@ -67,7 +67,7 @@ public class TarefasService {
         }
     }
 
-    public TarefasDTO updateTarefas(String id, TarefasDTO dto) {
+    public TarefasDTORecord updateTarefas(String id, TarefasDTORecord dto) {
         try {
             TarefasEntity entity = tarefasRepository.findById(id).orElseThrow(()
                     -> new ResourceNotFoundException("Tarefa não encontrada"));

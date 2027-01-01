@@ -2,14 +2,10 @@ package com.javanauta.agendador_tarefas.businnes.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.javanauta.agendador_tarefas.infrastructure.enums.StatusNotificacaoEnum;
-import lombok.*;
 
 import java.time.LocalDateTime;
 
-
-import java.time.LocalDateTime;
-
-public record TarefasDTO(
+public record TarefasDTORecord(
 
 
         String id,

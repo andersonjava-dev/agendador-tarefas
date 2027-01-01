@@ -1,16 +1,7 @@
 package com.javanauta.agendador_tarefas.businnes.dto;
 
-import lombok.*;
+public record UsuarioDTORecord(String email,
+                              String senha) {
 
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
-public class UsuarioDTO {
-
-
-    private String email;
-    private String senha;
 
 }
